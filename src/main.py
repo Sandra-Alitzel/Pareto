@@ -1,8 +1,8 @@
-from src.io.render import load_data
-from core.pareto import non_dominated_sorting
-from src.core.crowding import crowding_distance
-from src.core.selection import select_population
-from src.visualization.plot import plot_2d
+from .io.render import load_data
+from .core.pareto import non_dominated_sorting
+from .core.crowding import crowding_distance
+from .core.selection import select_population
+from .visualization.plot import plot_2d
 
 def main(file_path):
     F = load_data(file_path)
