@@ -1,8 +1,15 @@
-from .io.render import load_data
-from .core.pareto import non_dominated_sorting
-from .core.crowding import crowding_distance
-from .core.selection import select_population
-from .visualization.plot import plot_2d
+import sys
+from pathlib import Path
+
+# Permite ejecutar el script como módulo
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from loaders.render import load_data
+from core.pareto import non_dominated_sorting
+from core.crowding import crowding_distance
+from core.selection import select_population
+from visualization.plot import plot_2d
 
 def main(file_path):
     F = load_data(file_path)
@@ -30,6 +37,4 @@ def main(file_path):
         plot_2d(F, [fronts[0]])
 
 if __name__ == "__main__":
-    main("data/Toy_2_2_15.dat")
-
-
+    main("/data/Toy_2_2_15.dat")
